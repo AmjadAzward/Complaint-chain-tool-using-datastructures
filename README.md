@@ -1,6 +1,32 @@
-# Complaint Chain Manager
+<div align="center">
 
-Click Here to View the Video Demonstration : 
+![Complaint Chain Manager](assets/banner.svg)
+
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-161629?style=for-the-badge&logo=vercel)](https://complaint-chain-manager.vercel.app)
+![React](https://img.shields.io/badge/React-18-087EA4?style=for-the-badge&logo=react&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-EA580C?style=for-the-badge&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-388E3C?style=for-the-badge&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-5947B4?style=for-the-badge&logo=mysql&logoColor=white)
+
+**Follow a civic complaint from a citizen’s first report to an officer’s resolution.**
+
+[Live demo](https://complaint-chain-manager.vercel.app) | [Video](#video-demonstration) | [Architecture](#architecture) | [Data structures](#data-structures) | [Quick start](#quick-start) | [Deployment](#vercel-deployment)
+
+</div>
+
+## Try the live demo
+
+Report a leaking water pipe and follow it through the Utilities department. Use the same browser tab throughout. The demo stores records in that tab and clears them when you close it. Use fictional details only.
+
+| Role | Email | Password | What to try |
+| --- | --- | --- | --- |
+| Citizen | `citizen@example.com` | `demo123` | Submit a Utilities complaint and look under **In Progress**. |
+| Officer | `officer@example.com` | `demo123` | Sign in after the citizen logs out, find the assigned report and resolve it. |
+| Administrator | `admin@gmail.com` | `admin123` | Add an officer or assign a pending complaint by department. |
+
+## Video demonstration
+
+Click the original preview to open the recorded walkthrough.
 
 <a href="https://github.com/AmjadAzward/Complaint-chain-tool-using-datastructures/blob/main/Demonstration/PDS%20-%20Demonstration.mp4" target="_blank">
   <img width="1919" height="854"
@@ -9,99 +35,78 @@ Click Here to View the Video Demonstration :
        style="cursor:pointer;" />
 </a>
 
----
+## Architecture
 
-## Introduction
+```mermaid
+flowchart LR
+    A[React interface] --> B{Build mode}
+    B -->|Vercel| C[Browser demo]
+    C --> D[(Session storage)]
+    B -->|Local API| E[Spring Boot]
+    E --> F[Java services]
+    F --> G[(MySQL)]
+    style A fill:#4338ca,color:#fff
+    style B fill:#92400e,color:#fff
+    style C fill:#0f766e,color:#fff
+    style D fill:#155e75,color:#fff
+    style E fill:#166534,color:#fff
+    style F fill:#7e22ce,color:#fff
+    style G fill:#1e40af,color:#fff
+```
 
-**Complaint Chain Manager** is a tool designed for efficient management of public complaints received from citizens. These complaints may relate to road damages, garbage disposal, electricity or water issues, and other civic problems.  
+The hosted demo simulates API calls in the browser. Run the Java backend locally to explore the data structures and database operations.
 
-The tool allows complaints to be **effectively managed, stored, analyzed, directed, and resolved** by authorities across different levels in the organizational hierarchy.  
+## Data structures
 
-**Objectives:**  
-- Maintain complaint records for easy storage and accessibility  
-- Reduce the time taken for problem resolution  
-- Categorize and prioritize complaints based on urgency  
-- Track the status of complaints  
-- Automatic task assignments  
+| Java class | Purpose | Operations |
+| --- | --- | --- |
+| ComplaintHeap | Select complaints by priority | Add, peek, poll and remove by ID |
+| ComplaintQueue | Keep complaints in arrival order | Enqueue, dequeue and create sorted views |
+| AuthorityGraph | Find available officers by department | Track workloads as tasks are assigned and completed |
 
----
+[Browse the Java implementations](Updated-Backend/src/main/java/com/example/ComplaintChain/structures)
 
-## Functional Requirements
+## Project structure
 
-### Input Requirements
+| Path | Contents |
+| --- | --- |
+| `updated-Frontend/src/pages/` | Registration, login and three role dashboards |
+| `updated-Frontend/src/demo.js` | Sample accounts and browser storage |
+| `Updated-Backend/src/main/` | REST controllers, services, repositories and configuration |
+| `Demonstration/` | Original video walkthrough |
+| `build.mjs` | React build and API mode selection |
 
-- **Complaint details:**  
-  - Citizen Name  
-  - National ID Number  
-  - Contact Number  
-  - Email Address  
-  - Address  
-  - Complaint Description  
-  - Relevant Department  
-  - Level of Urgency  
-  - Submission Time and Date  
+## Quick start
 
-- **Staff profiles:**  
-  - Name  
-  - Contact Number  
-  - Email Address  
+With Node.js 22 and npm installed, run these commands from the repository root.
 
-- Department, position, and complaint assignments for staff  
-- Status updates of complaints managed by staff (e.g., in review, in progress)  
+```sh
+npm ci
+node test-demo.mjs
+npm run build
+npx serve -s dist -l 3000
+```
 
-### Process Requirements
+Open [localhost on port 3000](http://localhost:3000).
 
-- Submit complaints  
-- Arrange complaints according to submission order and urgency  
-- Track the status of complaint resolution  
-- Automatically assign tasks
+### Local Spring Boot API
 
-### Output Requirements
+Install JDK 17 and MySQL. Create an empty database and set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` in your shell. For a fresh local schema, set `SPRING_JPA_HIBERNATE_DDL_AUTO=update`.
 
-- View complaints along with their current status  
-- Show complaints based on specific conditions  
-- Generate a history of complaints  
+```sh
+cd Updated-Backend
+sh mvnw spring-boot:run
+```
 
----
+In another terminal at the repository root, build the client for the API at `http://localhost:8081/Complaint-chain/api`.
 
-## Data Structures Used
+```sh
+node build.mjs --local
+npx serve -s dist -l 3000
+```
 
-- **Heap – for managing complaints based on priority**  
-  - Complaints have priorities such as high and low  
-  - Ensures high-priority complaints are resolved first  
-  - Efficiently filters complaints based on urgency  
+Use test data only. The project includes a client-side administrator login and is intended for learning.
 
-- **Queue – for maintaining first-come, first-served order**  
-  - Ensures the first received complaint is considered first  
-  - Maintains fairness while sorting priority-wise complaints  
-  - Filters complaints automatically based on arrival time  
+## Vercel deployment
 
-- **Graph – for defining organizational hierarchy**  
-  - Represents relationships between different authority levels  
-  - Automatically redirects tasks
-
----
-
-
-## 4. Technologies Used
-
-### Frontend
-- **React.js** – Interactive user interfaces  
-- **HTML5 & CSS3** – Markup and styling  
-- **JavaScript (ES6+)** – Dynamic client-side logic  
-- **Axios** – HTTP requests to backend APIs  
-- **React Router** – Page routing  
-- **Optional UI Libraries** – Material-UI, Bootstrap  
-
-### Backend
-- **Java with Spring Boot** – REST API development  
-- **Spring Data JPA** – Database interactions  
-- **MySQL** – Relational database  
-- **Maven** – Build automation and dependency management  
-- **Java Collections / Data Structures** – Heap, Queue, Graph  
-
----
-
-## Summary
-
-The **Complaint Chain Manager** improves efficiency in complaint management by organizing, prioritizing, and directing citizen complaints within an authority structure. It ensures timely resolution and proper tracking of all complaints.
+Import the repository root into Vercel. The included `vercel.json` runs `npm ci` and `npm run build`, publishes `dist/` and routes dashboard links back to React. The hosted build requires no database credentials.

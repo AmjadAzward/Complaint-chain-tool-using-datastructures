@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" width="1100" height="250">
+ <defs><linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#191644"/><stop offset=".55" stop-color="#4338ab"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs>
+ <rect width="1100" height="250" rx="22" fill="url(#bg)"/>
+ <g font-family="Verdana, sans-serif">
+ <text x="56" y="68" fill="#7efbe0" font-size="16" letter-spacing="4">CIVIC SERVICES  /  DATA STRUCTURES</text>
+ <text x="53" y="139" fill="white" font-size="49" font-weight="bold">Complaint Chain Manager</text>
+ <text x="56" y="190" fill="#dedcff" font-size="21">Report a problem. Route it to an officer. Track its progress.</text>
+ </g>
+ <path d="M802 78h90v94h106" stroke="#a9f7fb" stroke-width="6" fill="none"/>
+ <circle cx="802" cy="78" r="20" fill="#ffbe62"/><circle cx="892" cy="125" r="20" fill="#ceadff"/>
+ <circle cx="998" cy="172" r="44" fill="#66f3d0"/>
+ <path d="m977 171 15 15 27-30" stroke="#15415d" fill="none" stroke-width="8"/>
+</svg>
